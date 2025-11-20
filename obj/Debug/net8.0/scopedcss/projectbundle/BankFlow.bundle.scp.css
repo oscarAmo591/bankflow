@@ -1,0 +1,104 @@
+/* _content/BankFlow/Views/Shared/_Layout.cshtml.rz.scp.css */
+/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+a.navbar-brand[b-6mrkrszm5e] {
+    white-space: normal;
+    text-align: center;
+    word-break: break-all;
+}
+
+a[b-6mrkrszm5e] {
+    color: var(--accent-blue);
+}
+
+.btn-primary[b-6mrkrszm5e] {
+    color: #fff;
+    background-color: var(--accent-blue);
+    border-color: var(--secondary-blue);
+}
+
+.nav-pills .nav-link.active[b-6mrkrszm5e], .nav-pills .show > .nav-link[b-6mrkrszm5e] {
+    color: #fff;
+    background-color: var(--accent-blue);
+    border-color: var(--secondary-blue);
+}
+
+.border-top[b-6mrkrszm5e] {
+    border-top: 1px solid #e5e5e5;
+}
+
+.border-bottom[b-6mrkrszm5e] {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow[b-6mrkrszm5e] {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy[b-6mrkrszm5e] {
+    font-size: 1rem;
+    line-height: inherit;
+}
+
+.footer[b-6mrkrszm5e] {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+}
+
+/* Corporate Blue Theme Enhancements */
+:root[b-6mrkrszm5e] {
+    --primary-blue: #1a3a5f;
+    --secondary-blue: #2c5282;
+    --accent-blue: #3182ce;
+    --light-blue: #bee3f8;
+    --dark-blue: #0f2540;
+    --success: #38a169;
+    --warning: #d69e2e;
+    --danger: #e53e3e;
+}
+
+.stat-card[b-6mrkrszm5e] {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    border-top: 4px solid;
+    overflow: hidden;
+}
+
+    .stat-card:hover[b-6mrkrszm5e] {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-card.primary[b-6mrkrszm5e] {
+        border-top-color: var(--primary-blue);
+    }
+
+    .stat-card.secondary[b-6mrkrszm5e] {
+        border-top-color: var(--secondary-blue);
+    }
+
+    .stat-card.success[b-6mrkrszm5e] {
+        border-top-color: var(--success);
+    }
+
+    .stat-card.warning[b-6mrkrszm5e] {
+        border-top-color: var(--warning);
+    }
+
+.btn-outline-primary[b-6mrkrszm5e] {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+    .btn-outline-primary:hover[b-6mrkrszm5e] {
+        background-color: var(--accent-blue);
+        border-color: var(--accent-blue);
+        color: white;
+    }

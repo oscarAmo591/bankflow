@@ -1,0 +1,78 @@
+﻿@model User
+@{
+    ViewData["Title"] = "Create User";
+    Layout = "_Layout";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Create New User</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="@Url.Action("Index")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-1"></i>Back to Users
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title mb-0">User Information</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="UserCode" class="form-label">User Code</label>
+                        <input type="number" class="form-control" id="UserCode" name="UserCode" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="UserName" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="UserName" name="UserName" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="FullNames" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="FullNames" name="FullNames" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="Email" name="Email" required>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="PhoneNo" class="form-label">Phone Number</label>
+                        <input type="text" class="form-control" id="PhoneNo" name="PhoneNo" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Pwd" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="Pwd" name="Pwd" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="ProfileCode" class="form-label">Profile</label>
+                        <select class="form-control" id="ProfileCode" name="ProfileCode" required>
+                            <option value="1">Admin</option>
+                            <option value="2">Manager</option>
+                            <option value="3">Teller</option>
+                            <option value="4">Ops Maker</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-1"></i>Create User
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

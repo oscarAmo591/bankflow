@@ -1,0 +1,407 @@
+﻿@model List<BankFlow.Models.PendingUserAction>
+@{
+    ViewData["Title"] = "Pending User Actions";
+    Layout = "_Layout";
+}
+
+<style>
+    .action-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 1.5rem;
+        border-left: 4px solid;
+        transition: all 0.3s ease;
+    }
+
+        .action-card.create {
+            border-left-color: #38a169;
+        }
+
+        .action-card.update {
+            border-left-color: #3182ce;
+        }
+
+        .action-card.delete {
+            border-left-color: #e53e3e;
+        }
+
+        .action-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+    .action-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .badge-create {
+        background-color: rgba(56, 161, 105, 0.15);
+        color: #38a169;
+    }
+
+    .badge-update {
+        background-color: rgba(49, 130, 206, 0.15);
+        color: #3182ce;
+    }
+
+    .badge-delete {
+        background-color: rgba(229, 62, 62, 0.15);
+        color: #e53e3e;
+    }
+
+    .badge-pending {
+        background-color: rgba(237, 137, 54, 0.15);
+        color: #ed8936;
+    }
+
+    .badge-approved {
+        background-color: rgba(56, 161, 105, 0.15);
+        color: #38a169;
+    }
+
+    .badge-rejected {
+        background-color: rgba(229, 62, 62, 0.15);
+        color: #e53e3e;
+    }
+
+    .user-diff {
+        background-color: #f7fafc;
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 0.5rem 0;
+    }
+
+    .diff-item {
+        padding: 0.25rem 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+        .diff-item:last-child {
+            border-bottom: none;
+        }
+
+    .diff-label {
+        font-weight: 600;
+        color: #4a5568;
+    }
+
+    .diff-value {
+        color: #2d3748;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .comparison-table th {
+            background-color: #edf2f7;
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .comparison-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+    .changed-field {
+        background-color: #fffaf0;
+        border-left: 3px solid #ed8936;
+    }
+</style>
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Pending User Actions</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <button type="button" class="btn btn-outline-primary" onclick="refreshPendingActions()">
+            <i class="fas fa-sync-alt me-1"></i>Refresh
+        </button>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5">
+        <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+        <h3>No Pending Actions</h3>
+        <p class="text-muted">There are no pending user actions requiring approval at this time.</p>
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col-12">
+            @foreach (var action in Model.Where(a => a.Status == "PENDING"))
+            {
+                var userData = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, object>>(action.UserData);
+                Dictionary<string, object> currentData = null;
+                if (!string.IsNullOrEmpty(action.CurrentData))
+                {
+                    currentData = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, object>>(action.CurrentData);
+                }
+
+                <div class="action-card @action.ActionType.ToLower()">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="card-title mb-1">
+                                    @GetActionTitle(action.ActionType) - @userData["UserName"]
+                                </h5>
+                                <p class="text-muted mb-0">
+                                    Submitted by: User @action.CreatedBy •
+                                    @action.CreatedDate.ToString("MMM dd, yyyy HH:mm")
+                                </p>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <span class="action-badge badge-@action.ActionType.ToLower()">
+                                    @action.ActionType
+                                </span>
+                                <span class="action-badge badge-pending">
+                                    PENDING
+                                </span>
+                            </div>
+                        </div>
+
+                        @if (action.ActionType == "CREATE")
+                        {
+                            <div class="user-diff">
+                                <h6 class="mb-3">New User Details:</h6>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="diff-item">
+                                            <span class="diff-label">User Code:</span>
+                                            <span class="diff-value">@userData["UserCode"]</span>
+                                        </div>
+                                        <div class="diff-item">
+                                            <span class="diff-label">Username:</span>
+                                            <span class="diff-value">@userData["UserName"]</span>
+                                        </div>
+                                        <div class="diff-item">
+                                            <span class="diff-label">Full Name:</span>
+                                            <span class="diff-value">@userData["FullNames"]</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="diff-item">
+                                            <span class="diff-label">Email:</span>
+                                            <span class="diff-value">@userData["Email"]</span>
+                                        </div>
+                                        <div class="diff-item">
+                                            <span class="diff-label">Phone:</span>
+                                            <span class="diff-value">@userData["PhoneNo"]</span>
+                                        </div>
+                                        <div class="diff-item">
+                                            <span class="diff-label">Profile:</span>
+                                            <span class="diff-value">Profile @userData["ProfileCode"]</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else if (action.ActionType == "UPDATE" && currentData != null)
+                        {
+                            <div class="user-diff">
+                                <h6 class="mb-3">Changes:</h6>
+                                <table class="comparison-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Field</th>
+                                            <th>Current Value</th>
+                                            <th>New Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var field in userData)
+                                        {
+                                            if (field.Key != "Pwd" && field.Key != "Salt" &&
+                                            currentData.ContainsKey(field.Key) &&
+                                            !Equals(currentData[field.Key], field.Value))
+                                            {
+                                                <tr class="changed-field">
+                                                    <td>@field.Key</td>
+                                                    <td>@(currentData[field.Key]?.ToString() ?? "null")</td>
+                                                    <td>@(field.Value?.ToString() ?? "null")</td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                        else if (action.ActionType == "DELETE" && currentData != null)
+                        {
+                            <div class="user-diff">
+                                <h6 class="mb-3 text-danger">User to be deleted:</h6>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="diff-item">
+                                            <span class="diff-label">User Code:</span>
+                                            <span class="diff-value">@currentData["UserCode"]</span>
+                                        </div>
+                                        <div class="diff-item">
+                                            <span class="diff-label">Username:</span>
+                                            <span class="diff-value">@currentData["UserName"]</span>
+                                        </div>
+                                        <div class="diff-item">
+                                            <span class="diff-label">Full Name:</span>
+                                            <span class="diff-value">@currentData["FullNames"]</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="diff-item">
+                                            <span class="diff-label">Email:</span>
+                                            <span class="diff-value">@currentData["Email"]</span>
+                                        </div>
+                                        <div class="diff-item">
+                                            <span class="diff-label">Phone:</span>
+                                            <span class="diff-value">@currentData["PhoneNo"]</span>
+                                        </div>
+                                        <div class="diff-item">
+                                            <span class="diff-label">Status:</span>
+                                            <span class="diff-value">@GetStatusText(Convert.ToInt32(currentData["UserStat"]))</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="action-buttons">
+                            <form method="post" action="/admin/approve-action" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="actionId" value="@action.Id" />
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-check me-1"></i>Approve
+                                </button>
+                            </form>
+
+                            <button type="button" class="btn btn-outline-danger"
+                                    onclick="showRejectModal(@action.Id, '@action.ActionType', '@userData["UserName"]')">
+                                <i class="fas fa-times me-1"></i>Reject
+                            </button>
+
+                            <button type="button" class="btn btn-outline-secondary"
+                                    onclick="viewActionDetails(@action.Id)">
+                                <i class="fas fa-info-circle me-1"></i>Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<!-- Reject Action Modal -->
+<div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-danger" id="rejectModalLabel">
+                    <i class="fas fa-times me-2"></i>Reject Action
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="rejectForm" method="post" action="/admin/reject-action">
+                @Html.AntiForgeryToken()
+                <input type="hidden" id="rejectActionId" name="actionId" />
+                <div class="modal-body">
+                    <p>You are about to reject the <strong id="rejectActionType"></strong> action for user <strong id="rejectUserName"></strong>.</p>
+                    <div class="mb-3">
+                        <label for="rejectionReason" class="form-label">Rejection Reason *</label>
+                        <textarea class="form-control" id="rejectionReason" name="rejectionReason" rows="3"
+                                  placeholder="Please provide a reason for rejection..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-times me-1"></i>Reject Action
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function refreshPendingActions() {
+            location.reload();
+        }
+
+        function showRejectModal(actionId, actionType, userName) {
+            $('#rejectActionId').val(actionId);
+            $('#rejectActionType').text(actionType);
+            $('#rejectUserName').text(userName);
+            $('#rejectionReason').val('');
+            $('#rejectModal').modal('show');
+        }
+
+        function viewActionDetails(actionId) {
+            // Implement detailed view modal if needed
+            alert('Detailed view for action ID: ' + actionId);
+            // You can implement a more detailed modal here showing all action data
+        }
+
+        // Form validation for reject form
+        $('#rejectForm').on('submit', function (e) {
+            if ($('#rejectionReason').val().trim() === '') {
+                e.preventDefault();
+                alert('Please provide a rejection reason.');
+                $('#rejectionReason').focus();
+            }
+        });
+    </script>
+}
+
+@functions {
+    private string GetActionTitle(string actionType)
+    {
+        return actionType switch
+        {
+            "CREATE" => "Create User",
+            "UPDATE" => "Update User",
+            "DELETE" => "Delete User",
+            _ => actionType
+        };
+    }
+
+    private string GetStatusText(int userStat)
+    {
+        return userStat switch
+        {
+            1 => "Active",
+            6 => "Locked",
+            _ => "Inactive"
+        };
+    }
+}

@@ -1,0 +1,827 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\admin\\profiles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\admin\\profiles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\admin\\departments.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\admin\\departments.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\models\\department.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:models\\department.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\services\\idepartmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:services\\idepartmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\models\\pendingdepartmentaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:models\\pendingdepartmentaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\models\\pendingprofileaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:models\\pendingprofileaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\services\\profileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:services\\profileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\services\\iprofileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:services\\iprofileservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\services\\menuservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:services\\menuservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\models\\usermanagementindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:models\\usermanagementindexviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\bankflow.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:bankflow.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\models\\usermanagementviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:models\\usermanagementviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\models\\pendinguseraction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:models\\pendinguseraction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\models\\usereditviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:models\\usereditviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\admin\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\admin\\users.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\admin\\pendingactions.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\admin\\pendingactions.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\services\\imenuservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:services\\imenuservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\models\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:models\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\admin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\admin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\controllers\\menumanagementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:controllers\\menumanagementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\models\\menu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:models\\menu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\models\\profilemenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:models\\profilemenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\admin\\manageprofilemenus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\admin\\manageprofilemenus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\controllers\\debugcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:controllers\\debugcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\password\\update.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\password\\update.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\controllers\\passwordcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:controllers\\passwordcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\services\\legacypasswordservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:services\\legacypasswordservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\admin\\resetallpasswords.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\admin\\resetallpasswords.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\services\\passwordupdateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:services\\passwordupdateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\services\\passwordservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:services\\passwordservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\shared\\_layoutauth.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\shared\\_layoutauth.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\menumanagement\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\menumanagement\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\views\\account\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:views\\account\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\controllers\\healthcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:controllers\\healthcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\models\\status.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:models\\status.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|d:\\kazi\\kodek\\2025\\bankflow\\asp\\from_1270001\\bankflow\\models\\profile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CDAEC91-C4AE-43FB-B1E1-5C069A34B632}|BankFlow.csproj|solutionrelative:models\\profile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-05T08:48:04.711Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAKMAAAAAAAAAAAD4v7AAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T08:45:49.924Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAIwEUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T08:44:44.579Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Index.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\Index.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Index.cshtml",
+              "ViewState": "AgIAAJgAAAAAAAAAAAAmwKYAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T09:10:25.639Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAABMBAAAAAAAAAAD4vycBAABlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T08:46:44.567Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminController.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Controllers\\AdminController.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAcwCsAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T14:12:17.408Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Departments.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\Departments.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Departments.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\Departments.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Departments.cshtml",
+              "ViewState": "AgIAAPQAAAAAAAAAAIBJwAABAABqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-10T18:56:12.933Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAvwF8AAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T08:47:46.149Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\UserService.cs",
+              "RelativeDocumentMoniker": "Services\\UserService.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\UserService.cs",
+              "RelativeToolTip": "Services\\UserService.cs",
+              "ViewState": "AgIAANYAAAAAAAAAAAAqwOIAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T08:36:30.27Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAABoCAAAAAAAAAAAiwCMCAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T18:35:02.245Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Profiles.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\Profiles.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Profiles.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\Profiles.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Profiles.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-09T08:28:43.286Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Department.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\Department.cs",
+              "RelativeDocumentMoniker": "Models\\Department.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\Department.cs",
+              "RelativeToolTip": "Models\\Department.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAswAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-10T18:49:17.503Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "IDepartmentService.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\IDepartmentService.cs",
+              "RelativeDocumentMoniker": "Services\\IDepartmentService.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\IDepartmentService.cs",
+              "RelativeToolTip": "Services\\IDepartmentService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-10T18:51:15.718Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ProfileService.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\ProfileService.cs",
+              "RelativeDocumentMoniker": "Services\\ProfileService.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\ProfileService.cs",
+              "RelativeToolTip": "Services\\ProfileService.cs",
+              "ViewState": "AgIAAH0AAAAAAAAAAAApwIoAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-07T20:04:15.782Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "PendingDepartmentAction.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\PendingDepartmentAction.cs",
+              "RelativeDocumentMoniker": "Models\\PendingDepartmentAction.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\PendingDepartmentAction.cs",
+              "RelativeToolTip": "Models\\PendingDepartmentAction.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAswBgAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T09:01:48.655Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "PendingProfileAction.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\PendingProfileAction.cs",
+              "RelativeDocumentMoniker": "Models\\PendingProfileAction.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\PendingProfileAction.cs",
+              "RelativeToolTip": "Models\\PendingProfileAction.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAIBQwBgAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T09:01:28.12Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "IProfileService.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\IProfileService.cs",
+              "RelativeDocumentMoniker": "Services\\IProfileService.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\IProfileService.cs",
+              "RelativeToolTip": "Services\\IProfileService.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAxwBMAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-07T20:02:40.149Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "MenuService.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\MenuService.cs",
+              "RelativeDocumentMoniker": "Services\\MenuService.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\MenuService.cs",
+              "RelativeToolTip": "Services\\MenuService.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAIAwwBMAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T10:01:33.867Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "UserManagementIndexViewModel.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\UserManagementIndexViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\UserManagementIndexViewModel.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\UserManagementIndexViewModel.cs",
+              "RelativeToolTip": "Models\\UserManagementIndexViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T13:35:16.335Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwBMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T08:35:05.502Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "UserManagementViewModel.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\UserManagementViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\UserManagementViewModel.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\UserManagementViewModel.cs",
+              "RelativeToolTip": "Models\\UserManagementViewModel.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T10:23:35.05Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "UserEditViewModel.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\UserEditViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\UserEditViewModel.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\UserEditViewModel.cs",
+              "RelativeToolTip": "Models\\UserEditViewModel.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAxwBAAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T14:13:31.074Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "BankFlow.csproj",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\BankFlow.csproj",
+              "RelativeDocumentMoniker": "BankFlow.csproj",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\BankFlow.csproj",
+              "RelativeToolTip": "BankFlow.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-05T08:34:39.243Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Users.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\Users.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Users.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\Users.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Users.cshtml",
+              "ViewState": "AgIAAIEAAAAAAAAAAADgv4cAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T18:10:56.121Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "PendingActions.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\PendingActions.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\PendingActions.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\PendingActions.cshtml",
+              "RelativeToolTip": "Views\\Admin\\PendingActions.cshtml",
+              "ViewState": "AgIAAHYBAAAAAAAAAADwv5YBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T09:11:46.112Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "PendingUserAction.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\PendingUserAction.cs",
+              "RelativeDocumentMoniker": "Models\\PendingUserAction.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\PendingUserAction.cs",
+              "RelativeToolTip": "Models\\PendingUserAction.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAwAcAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T08:33:03.313Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "IMenuService.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\IMenuService.cs",
+              "RelativeDocumentMoniker": "Services\\IMenuService.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\IMenuService.cs",
+              "RelativeToolTip": "Services\\IMenuService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAIBZwBIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T10:01:14.145Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Home\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Dashboard.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Home\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Home\\Dashboard.cshtml",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAUwL0AAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T08:47:28.857Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAswKcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T08:44:11.018Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "MenuManagementController.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\MenuManagementController.cs",
+              "RelativeDocumentMoniker": "Controllers\\MenuManagementController.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\MenuManagementController.cs",
+              "RelativeToolTip": "Controllers\\MenuManagementController.cs",
+              "ViewState": "AgIAAFUAAAAAAAAAAADwv20AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T10:02:57.179Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "ManageProfileMenus.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\ManageProfileMenus.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ManageProfileMenus.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\ManageProfileMenus.cshtml",
+              "RelativeToolTip": "Views\\Admin\\ManageProfileMenus.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAADgvyQAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T10:04:35.418Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "DashboardViewModel.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\DashboardViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\DashboardViewModel.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\DashboardViewModel.cs",
+              "RelativeToolTip": "Models\\DashboardViewModel.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAA7wCUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T17:39:47.488Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Create.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\Create.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Create.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAkwEMAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T09:39:24.019Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "ProfileMenu.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\ProfileMenu.cs",
+              "RelativeDocumentMoniker": "Models\\ProfileMenu.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\ProfileMenu.cs",
+              "RelativeToolTip": "Models\\ProfileMenu.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T09:01:08.697Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Menu.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\Menu.cs",
+              "RelativeDocumentMoniker": "Models\\Menu.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\Menu.cs",
+              "RelativeToolTip": "Models\\Menu.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAiwA0AAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T08:31:56.41Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Models\\User.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\User.cs",
+              "RelativeToolTip": "Models\\User.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAcwDUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T08:31:10.154Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "DebugController.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\DebugController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DebugController.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\DebugController.cs",
+              "RelativeToolTip": "Controllers\\DebugController.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAAArwFoAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T14:27:54.77Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "PasswordController.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\PasswordController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PasswordController.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\PasswordController.cs",
+              "RelativeToolTip": "Controllers\\PasswordController.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAADgvx8AAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T09:43:25.432Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "ResetAllPasswords.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\ResetAllPasswords.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\ResetAllPasswords.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Admin\\ResetAllPasswords.cshtml",
+              "RelativeToolTip": "Views\\Admin\\ResetAllPasswords.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAIBZwAgAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T14:13:06.829Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "PasswordService.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\PasswordService.cs",
+              "RelativeDocumentMoniker": "Services\\PasswordService.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\PasswordService.cs",
+              "RelativeToolTip": "Services\\PasswordService.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAUwBwAAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T12:49:23.116Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "LegacyPasswordService.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\LegacyPasswordService.cs",
+              "RelativeDocumentMoniker": "Services\\LegacyPasswordService.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\LegacyPasswordService.cs",
+              "RelativeToolTip": "Services\\LegacyPasswordService.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAADgv04AAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T14:15:52.21Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Update.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Password\\Update.cshtml",
+              "RelativeDocumentMoniker": "Views\\Password\\Update.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Password\\Update.cshtml",
+              "RelativeToolTip": "Views\\Password\\Update.cshtml",
+              "ViewState": "AgIAAFEAAAAAAAAAACBjwGcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T09:44:46.349Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "PasswordUpdateService.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\PasswordUpdateService.cs",
+              "RelativeDocumentMoniker": "Services\\PasswordUpdateService.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Services\\PasswordUpdateService.cs",
+              "RelativeToolTip": "Services\\PasswordUpdateService.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAcwEsAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T09:42:58.447Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\MenuManagement\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\MenuManagement\\Index.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\MenuManagement\\Index.cshtml",
+              "RelativeToolTip": "Views\\MenuManagement\\Index.cshtml",
+              "ViewState": "AgIAAB8AAAAAAAAAAADwvzcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T10:03:53.835Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "_LayoutAuth.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Shared\\_LayoutAuth.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_LayoutAuth.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Shared\\_LayoutAuth.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_LayoutAuth.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T10:26:51.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "site.css",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\site.css",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "wwwroot\\css\\site.css",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAuwB0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-11-05T10:34:39.472Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "AccessDenied.cshtml",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Account\\AccessDenied.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\AccessDenied.cshtml",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Views\\Account\\AccessDenied.cshtml",
+              "RelativeToolTip": "Views\\Account\\AccessDenied.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T09:29:10.504Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Status.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\Status.cs",
+              "RelativeDocumentMoniker": "Models\\Status.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\Status.cs",
+              "RelativeToolTip": "Models\\Status.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T09:03:50.83Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "HealthController.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\HealthController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HealthController.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Controllers\\HealthController.cs",
+              "RelativeToolTip": "Controllers\\HealthController.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAADwvywAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T09:21:19.301Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Profile.cs",
+              "DocumentMoniker": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\Profile.cs",
+              "RelativeDocumentMoniker": "Models\\Profile.cs",
+              "ToolTip": "D:\\KAZI\\Kodek\\2025\\BankFlow\\ASP\\From_1270001\\BankFlow\\Models\\Profile.cs",
+              "RelativeToolTip": "Models\\Profile.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAswCMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T08:31:31.983Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

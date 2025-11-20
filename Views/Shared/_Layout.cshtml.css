@@ -1,0 +1,103 @@
+﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+a.navbar-brand {
+    white-space: normal;
+    text-align: center;
+    word-break: break-all;
+}
+
+a {
+    color: var(--accent-blue);
+}
+
+.btn-primary {
+    color: #fff;
+    background-color: var(--accent-blue);
+    border-color: var(--secondary-blue);
+}
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+    color: #fff;
+    background-color: var(--accent-blue);
+    border-color: var(--secondary-blue);
+}
+
+.border-top {
+    border-top: 1px solid #e5e5e5;
+}
+
+.border-bottom {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy {
+    font-size: 1rem;
+    line-height: inherit;
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+}
+
+/* Corporate Blue Theme Enhancements */
+:root {
+    --primary-blue: #1a3a5f;
+    --secondary-blue: #2c5282;
+    --accent-blue: #3182ce;
+    --light-blue: #bee3f8;
+    --dark-blue: #0f2540;
+    --success: #38a169;
+    --warning: #d69e2e;
+    --danger: #e53e3e;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    border-top: 4px solid;
+    overflow: hidden;
+}
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-card.primary {
+        border-top-color: var(--primary-blue);
+    }
+
+    .stat-card.secondary {
+        border-top-color: var(--secondary-blue);
+    }
+
+    .stat-card.success {
+        border-top-color: var(--success);
+    }
+
+    .stat-card.warning {
+        border-top-color: var(--warning);
+    }
+
+.btn-outline-primary {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+    .btn-outline-primary:hover {
+        background-color: var(--accent-blue);
+        border-color: var(--accent-blue);
+        color: white;
+    }

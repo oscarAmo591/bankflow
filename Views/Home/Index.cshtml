@@ -1,0 +1,277 @@
+﻿@model dynamic
+
+@{
+    ViewData["Title"] = "BankFlow - Back Office Management";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid bg-primary-blue py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10 text-center text-white">
+                <h1 class="display-4 mb-4 fw-bold">
+                    <i class="fas fa-university me-3"></i>BankFlow
+                </h1>
+
+                <p class="lead mb-4 fs-4">Secure Back-Office Management System for Modern Banking Operations</p>
+                <p class="mb-5 fs-5 opacity-90">Streamline your banking operations with our comprehensive, secure, and efficient management platform</p>
+                <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                    <a href="@Url.Action("Login", "Account")" class="btn btn-light btn-lg px-5 py-3 fw-bold">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login to System
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Why Choose BankFlow Section - Now immediately visible -->
+<div class="container-fluid bg-white py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold text-primary-blue mb-3">Why Choose BankFlow?</h2>
+                <p class="lead text-muted">Designed specifically for banking Operations</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-primary-blue rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="fas fa-shield-alt fa-2x text-white"></i>
+                        </div>
+                        <h4 class="fw-bold text-primary-blue">Bank-Grade Security</h4>
+                        <p class="text-muted">Enterprise-level security with multi-layer authentication, encryption, and audit trails to protect sensitive financial data.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-secondary-blue rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="fas fa-cogs fa-2x text-white"></i>
+                        </div>
+                        <h4 class="fw-bold text-primary-blue">Streamlined Operations</h4>
+                        <p class="text-muted">Automate and optimize back-office processes including transaction management, user administration, and compliance tracking.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="fas fa-chart-line fa-2x text-white"></i>
+                        </div>
+                        <h4 class="fw-bold text-primary-blue">Real-Time Analytics</h4>
+                        <p class="text-muted">Comprehensive dashboards and reporting tools to monitor performance, track transactions, and make data-driven decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-6 fw-bold text-primary-blue mb-4">Comprehensive Banking Management</h2>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-users-cog text-primary-blue fa-lg mt-1 me-3"></i>
+                            <div>
+                                <h5 class="fw-bold">User Management</h5>
+                                <p class="text-muted mb-0">Role-based access control with maker-checker approval workflow</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-user-shield text-primary-blue fa-lg mt-1 me-3"></i>
+                            <div>
+                                <h5 class="fw-bold">Profile Security</h5>
+                                <p class="text-muted mb-0">Granular permission management and menu-based access control</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-sitemap text-primary-blue fa-lg mt-1 me-3"></i>
+                            <div>
+                                <h5 class="fw-bold">Department Management</h5>
+                                <p class="text-muted mb-0">Organize users by departments and branches with hierarchical structure</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-tasks text-primary-blue fa-lg mt-1 me-3"></i>
+                            <div>
+                                <h5 class="fw-bold">Approval Workflows</h5>
+                                <p class="text-muted mb-0">Multi-level approval processes for critical operations and changes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="p-5">
+                    <i class="fas fa-lock fa-8x text-primary-blue opacity-25"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid bg-light-blue py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold text-primary-blue mb-3">Enterprise Security Features</h2>
+                <p class="lead text-muted">Built with banking industry security standards</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 text-center">
+                <div class="p-4">
+                    <i class="fas fa-fingerprint fa-3x text-primary-blue mb-3"></i>
+                    <h5 class="fw-bold">Multi-Factor Authentication</h5>
+                    <p class="text-muted small">Advanced authentication methods including password policies and session management</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="p-4">
+                    <i class="fas fa-history fa-3x text-primary-blue mb-3"></i>
+                    <h5 class="fw-bold">Audit Trail</h5>
+                    <p class="text-muted small">Complete tracking of all user activities and system changes for compliance</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="p-4">
+                    <i class="fas fa-lock-open-alt fa-3x text-primary-blue mb-3"></i>
+                    <h5 class="fw-bold">Data Encryption</h5>
+                    <p class="text-muted small">
+                        End-to-end encryption for all sensitive data both in
+                        transit and at rest
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="p-4">
+                    <i class="fas fa-user-lock fa-3x text-primary-blue mb-3"></i>
+                    <h5 class="fw-bold">Access Control</h5>
+                    <p class="text-muted small">Fine-grained permissions and role-based access to ensure least privilege</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid bg-primary-blue py-5">
+    <div class="container">
+        <div class="row justify-content-center text-center text-white">
+            <div class="col-md-8">
+                <h2 class="display-6 fw-bold mb-4">Ready to Transform Your Banking Operations?</h2>
+                <p class="lead mb-4">Trust BankFlow for your back-office management needs</p>
+                <a href="@Url.Action("Login", "Account")" class="btn btn-light btn-lg px-5 py-3 fw-bold">
+                    <i class="fas fa-rocket me-2"></i>Get Started Now
+                </a>
+                <div class="mt-4">
+                    <small class="opacity-75">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Already have an account?
+                        Contact your system administrator for access credentials
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="container-fluid bg-dark-blue py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="text-white mb-0">
+                    <i class="fas fa-university me-2"></i>
+                    <strong>BankFlow</strong> &copy;
+                    2025 - Banking Back-Office Management System
+                </p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <small class="text-white opacity-75">
+                    <i class="fas fa-shield-alt me-1"></i>
+                    Secure • Reliable • Compliant
+                </small>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    /*
+        ** FIX: Define the CSS variables for colors so the background classes work.
+        ** This keeps all color references internal to the app's folder.
+        */
+    :root {
+        /* Primary/Main Accent Color */
+        --primary-blue: #007bff;
+        /* Secondary Accent Color */
+        --secondary-blue: #17a2b8;
+        /* Light Background Color (used for Security Features section) */
+        --light-blue: #f8f9fa; /* Light Gray/Off-White for contrast */
+        /* Dark Background Color (used for Footer) */
+        --dark-blue: #343a40; /* Dark Charcoal Gray */
+    }
+
+    /* FIX: Define the custom background classes using the new variables */
+    .bg-primary-blue {
+        background-color: var(--primary-blue) !important;
+    }
+
+    .bg-secondary-blue {
+        background-color: var(--secondary-blue) !important;
+    }
+
+    .bg-light-blue {
+        background-color: var(--light-blue) !important;
+    }
+
+    .bg-dark-blue {
+        background-color: var(--dark-blue) !important;
+    }
+
+    /* FIX: Define the custom text classes using the new variables */
+    .text-primary-blue {
+        color: var(--primary-blue) !important;
+    }
+
+    .text-secondary-blue {
+        color: var(--secondary-blue) !important;
+    }
+
+    /* Original Styles */
+    .feature-icon {
+        transition: transform 0.3s ease;
+    }
+
+    .card:hover .feature-icon {
+        transform: scale(1.1);
+    }
+
+    .btn-light {
+        transition: all 0.3s ease;
+    }
+
+        .btn-light:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+    /* Fixing icon in Security Features section that was missing in the original file */
+    .fa-encryption::before {
+        content: "\f023"; /* Using a lock icon as a close alternative to encryption */
+    }
+</style>

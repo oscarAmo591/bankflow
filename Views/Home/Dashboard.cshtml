@@ -1,0 +1,200 @@
+﻿@model BankFlow.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_Layout";
+}
+
+<style>
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        border-top: 4px solid;
+        overflow: hidden;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card.primary {
+            border-top-color: var(--primary-blue);
+        }
+
+        .stat-card.secondary {
+            border-top-color: var(--secondary-blue);
+        }
+
+        .stat-card.success {
+            border-top-color: var(--success);
+        }
+
+        .stat-card.warning {
+            border-top-color: var(--warning);
+        }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+    }
+
+        .stat-icon.primary {
+            background: var(--primary-blue);
+        }
+
+        .stat-icon.secondary {
+            background: var(--secondary-blue);
+        }
+
+        .stat-icon.success {
+            background: var(--success);
+        }
+
+        .stat-icon.warning {
+            background: var(--warning);
+        }
+
+    .page-title {
+        color: var(--primary-blue);
+        font-weight: 700;
+        margin-bottom: 0;
+    }
+
+    .welcome-message {
+        color: #718096;
+        font-size: 1.1rem;
+    }
+
+    .btn-primary-custom {
+        background: var(--accent-blue);
+        border: none;
+        color: white;
+        padding: 0.5rem 1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-primary-custom:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+</style>
+
+<div class="dashboard-header">
+    <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="welcome-message mb-0">Welcome back, @User.Identity.Name. Here's what's happening today.</p>
+    </div>
+    <div class="d-flex">
+        <button class="btn btn-primary-custom me-2" onclick="refreshDashboard()">
+            <i class="fas fa-sync-alt me-2"></i>Refresh
+        </button>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="stat-card primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title text-muted">Total Users</h5>
+                        <h2 class="mb-0">@Model.TotalUsers</h2>
+                        <small class="text-success"><i class="fas fa-users me-1"></i> All users</small>
+                    </div>
+                    <div class="align-self-center">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="stat-card secondary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title text-muted">Active Users</h5>
+                        <h2 class="mb-0">@Model.ActiveUsers</h2>
+                        <small class="text-success"><i class="fas fa-user-check me-1"></i> Currently active</small>
+                    </div>
+                    <div class="align-self-center">
+                        <div class="stat-icon secondary">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="stat-card success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title text-muted">User Profiles</h5>
+                        <h2 class="mb-0">@Model.TotalProfiles</h2>
+                        <small class="text-muted">Different access levels</small>
+                    </div>
+                    <div class="align-self-center">
+                        <div class="stat-icon success">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="stat-card warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title text-muted">Pending Actions</h5>
+                        <h2 class="mb-0">@Model.PendingActions</h2>
+                        <small class="text-warning"><i class="fas fa-clock me-1"></i> Awaiting approval</small>
+                    </div>
+                    <div class="align-self-center">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function refreshDashboard() {
+            location.reload();
+        }
+    </script>
+}

@@ -1,0 +1,115 @@
+﻿@{
+    ViewData["Title"] = "Manage Profile Menus";
+    Layout = "_Layout";
+}
+
+@{
+    var profile = ViewBag.Profile as Profile;
+    var allMenus = ViewBag.AllMenus as List<Menu>;
+    var profileMenuIds = ViewBag.ProfileMenu as List<int> ?? new List<int>();
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Manage Menus for @profile.ProfileName</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="@Url.Action("Index")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-1"></i>Back to Profiles
+        </a>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<form method="post" action="@Url.Action("UpdateProfileMenus", new { profileCode = profile.ProfileCode })">
+    @Html.AntiForgeryToken()
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Available Menus</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                @foreach (var menu in allMenus.Where(m => m.ParentId == null).OrderBy(m => m.Order))
+                {
+                    <div class="col-md-6 mb-4">
+                        <div class="card">
+                            <div class="card-header bg-light">
+                                <div class="form-check">
+                                    <input class="form-check-input parent-menu" type="checkbox"
+                                           id="menu-@menu.Id" name="menuIds" value="@menu.Id"
+                                           @(profileMenuIds.Contains(menu.Id) ? "checked" : "")>
+                                    <label class="form-check-label fw-bold" for="menu-@menu.Id">
+                                        <i class="fas fa-folder me-2"></i>@menu.MenuName
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                @foreach (var childMenu in allMenus.Where(m => m.ParentId == menu.Id).OrderBy(m => m.Order))
+                                {
+                                    <div class="form-check ms-3 mb-2">
+                                        <input class="form-check-input child-menu" type="checkbox"
+                                               id="menu-@childMenu.Id" name="menuIds" value="@childMenu.Id"
+                                               @(profileMenuIds.Contains(childMenu.Id) ? "checked" : "")>
+                                        <label class="form-check-label" for="menu-@childMenu.Id">
+                                            <i class="fas fa-arrow-right me-2"></i>@childMenu.MenuName
+                                            <small class="text-muted">(@childMenu.Url)</small>
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-1"></i>Save Changes
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        // Parent-child checkbox logic
+        $(document).ready(function() {
+            $('.parent-menu').change(function() {
+                var parentCard = $(this).closest('.card');
+                var childCheckboxes = parentCard.find('.child-menu');
+                childCheckboxes.prop('checked', this.checked);
+            });
+
+            $('.child-menu').change(function() {
+                var parentCard = $(this).closest('.card');
+                var parentCheckbox = parentCard.find('.parent-menu');
+                var childCheckboxes = parentCard.find('.child-menu');
+                var checkedChildren = childCheckboxes.filter(':checked').length;
+
+                if (checkedChildren === 0) {
+                    parentCheckbox.prop('checked', false);
+                } else if (checkedChildren === childCheckboxes.length) {
+                    parentCheckbox.prop('checked', true);
+                } else {
+                    parentCheckbox.prop('checked', false);
+                }
+            });
+        });
+    </script>
+}

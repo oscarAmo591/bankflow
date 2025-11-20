@@ -1,0 +1,505 @@
+﻿@using BankFlow.ViewModels
+@model DepartmentManagementIndexViewModel
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Department Management";
+    // Initialize safe versions of collections to avoid null reference exceptions
+    var activeDepartments = Model?.ActiveDepartments ?? new List<Department>();
+    var pendingActions = Model?.PendingActions ?? new List<PendingDepartmentAction>();
+    // var nextDepartmentCode = Model?.NextDepartmentCode ?? 1;
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <!-- Page Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 mb-1">Department Management</h1>
+                    <p class="text-muted mb-0">Manage user Departments and permissions</p>
+                </div>
+                <span class="badge bg-primary fs-6">@activeDepartments.Count Active</span>
+            </div>
+
+            <!-- Success/Error Messages -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <!-- Tabs Navigation -->
+            <div class="card">
+                <div class="card-header">
+                    <ul class="nav nav-tabs card-header-tabs" id="DepartmentManagementTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="Departments-tab" data-bs-toggle="tab" data-bs-target="#activeDepartments" type="button" role="tab" aria-controls="activeDepartments" aria-selected="true">
+                                <i class="fas fa-users me-2"></i>Active Departments
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pendingActions" type="button" role="tab" aria-controls="pendingActions" aria-selected="false">
+                                <i class="fas fa-clock me-2"></i>Pending Actions
+                                @if (pendingActions.Count > 0)
+                                {
+                                    <span class="badge bg-warning text-dark ms-1">@pendingActions.Count</span>
+                                }
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-body">
+                    <div class="tab-content" id="DepartmentManagementTabsContent">
+
+                        <!-- ACTIVE DepartmentS TAB -->
+                        <div class="tab-pane fade show active" id="activeDepartments" role="tabpanel" aria-labelledby="Departments-tab">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="card-title mb-0">Active Departments</h5>
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createDepartmentModal">
+                                    <i class="fas fa-plus-circle me-2"></i>Create New Department
+                                </button>
+                            </div>
+
+                            @if (activeDepartments.Any())
+                            {
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-hover">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Code</th>
+                                                <th>Name</th>
+                                                <th>Description</th>
+                                                <th>Mail Group</th>
+                                                <th>Created Date</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var department in activeDepartments)
+                                            {
+                                                <tr>
+                                                    <td><strong>@department.DepartmentCode</strong></td>
+                                                    <td>@department.DepartmentName</td>
+                                                    <td>@department.Description</td>
+                                                    <td>
+                                                        @if (!string.IsNullOrEmpty(department.Email))
+                                                        {
+                                                            <a href="mailto:@department.Email" class="text-decoration-none">
+                                                                <i class="fas fa-envelope me-1"></i>@department.Email
+                                                            </a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-muted">Not set</span>
+                                                        }
+                                                    </td>
+                                                    <td>@department.CreateDate.ToString("MMM dd, yyyy")</td>
+                                                    <td>
+                                                        @if (department.Status == 1)
+                                                        {
+                                                            <span class="badge bg-success">Active</span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="badge bg-secondary">Status @department.Status</span>
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        <div class="btn-group btn-group-sm" role="group">
+                                                            <button class="btn btn-outline-primary edit-btn"
+                                                                    data-id="@department.Id"
+                                                                    data-bs-toggle="modal"
+                                                                    data-bs-target="#editDepartmentModal"
+                                                                    title="Edit Department">
+                                                                <i class="fas fa-edit"></i>
+                                                            </button>
+                                                            <button class="btn btn-outline-danger delete-btn"
+                                                                    data-id="@department.Id"
+                                                                    data-name="@department.DepartmentName"
+                                                                    data-bs-toggle="modal"
+                                                                    data-bs-target="#deleteDepartmentModal"
+                                                                    title="Delete Department">
+                                                                <i class="fas fa-trash"></i>
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-center py-5">
+                                    <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                                    <h5 class="text-muted">No Active Departments Found</h5>
+                                    <p class="text-muted">Get started by creating your first Department.</p>
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createDepartmentModal">
+                                        <i class="fas fa-plus-circle me-2"></i>Create Department
+                                    </button>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- PENDING ACTIONS TAB -->
+                        <div class="tab-pane fade" id="pendingActions" role="tabpanel" aria-labelledby="pending-tab">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="card-title mb-1">Pending Department Actions</h5>
+                                    <p class="text-muted mb-0">Changes require approval before taking effect</p>
+                                </div>
+                            </div>
+
+                            @if (pendingActions.Any())
+                            {
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead class="table-warning">
+                                            <tr>
+                                                <th>Action Type</th>
+                                                <th>Created By</th>
+                                                <th>Created Date</th>
+                                                <th>Data Preview</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var action in pendingActions)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        <span class="badge @(action.ActionType == "CREATE" ? "bg-success" : action.ActionType == "UPDATE" ? "bg-warning" : "bg-danger")">
+                                                            @action.ActionType
+                                                        </span>
+                                                    </td>
+                                                    <td>User @action.CreatedBy</td>
+                                                    <td>@action.CreatedDate.ToString("MMM dd, yyyy HH:mm")</td>
+                                                    <td>
+                                                        <button type="button" class="btn btn-sm btn-outline-info view-data-btn"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#viewDataModal"
+                                                                data-action-id="@action.Id"
+                                                                data-action-type="@action.ActionType"
+                                                                data-department-data="@action.DepartmentData"
+                                                                data-current-data="@action.CurrentData">
+                                                            <i class="fas fa-eye me-1"></i>View Data
+                                                        </button>
+                                                    </td>
+                                                    <td>
+                                                        <div class="btn-group btn-group-sm" role="group">
+                                                            <form method="post" asp-controller="Admin" asp-action="ApproveDepartmentAction" class="d-inline">
+                                                                @Html.AntiForgeryToken()
+                                                                <input type="hidden" name="actionId" value="@action.Id" />
+                                                                <button type="submit" class="btn btn-success" title="Approve">
+                                                                    <i class="fas fa-check"></i>
+                                                                </button>
+                                                            </form>
+                                                            <button class="btn btn-danger reject-btn"
+                                                                    data-id="@action.Id"
+                                                                    data-bs-toggle="modal"
+                                                                    data-bs-target="#rejectActionModal"
+                                                                    title="Reject">
+                                                                <i class="fas fa-times"></i>
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-center py-5">
+                                    <i class="fas fa-clock fa-3x text-muted mb-3"></i>
+                                    <h5 class="text-muted">No Pending Actions</h5>
+                                    <p class="text-muted">All Department changes have been processed.</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODALS -->
+<!-- Create Department Modal -->
+<div class="modal fade" id="createDepartmentModal" tabindex="-1" aria-labelledby="createDepartmentModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createDepartmentModalLabel">Create New Department</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-controller="Admin" asp-action="CreateDepartment" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="DepartmentCode" class="form-label">Department Code</label>
+                        <input type="text" class="form-control" id="DepartmentCode" name="DepartmentCode" >
+                        <div class="form-text">Auto-generated Department code</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="DepartmentName" class="form-label">Department Name *</label>
+                        <input type="text" class="form-control" id="DepartmentName" name="DepartmentName" required maxlength="20">
+                        <div class="form-text">Unique name for the Department (max 20 characters)</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="Description" class="form-label">Description *</label>
+                        <input type="text" class="form-control" id="Description" name="Description" required maxlength="50">
+                        <div class="form-text">Brief description of the Department (max 50 characters)</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="Email" class="form-label">Group Email</label>
+                        <input type="email" class="form-control" id="Email" name="Email" maxlength="50">
+                        <div class="form-text">Email group associated with this Department</div>
+                    </div>
+                    <input type="hidden" name="Status" value="1" />
+                    <input type="hidden" name="CreateDate" value="@DateTime.Now.ToString("s")" />
+                    <input type="hidden" name="CreatedBy" value="@(User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0")" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit for Approval</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Department Modal -->
+<div class="modal fade" id="editDepartmentModal" tabindex="-1" aria-labelledby="editDepartmentModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editDepartmentModalLabel">Edit Department</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-controller="Admin" asp-action="UpdateDepartment" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <input type="hidden" id="edit-Id" name="Id" />
+                    <input type="hidden" id="edit-CreateDate" name="CreateDate" />
+                    <input type="hidden" id="edit-CreatedBy" name="CreatedBy" />
+                    <input type="hidden" id="edit-Status" name="Status" value="1" />
+
+                    <div class="mb-3">
+                        <label for="edit-DepartmentCode" class="form-label">Department Code</label>
+                        <input type="text" class="form-control" id="edit-DepartmentCode" name="DepartmentCode" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-DepartmentName" class="form-label">Department Name *</label>
+                        <input type="text" class="form-control" id="edit-DepartmentName" name="DepartmentName" required maxlength="20">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-Description" class="form-label">Description *</label>
+                        <input type="text" class="form-control" id="edit-Description" name="Description" required maxlength="50">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-Email" class="form-label">Group Email</label>
+                        <input type="email" class="form-control" id="edit-Email" name="Email" maxlength="50">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-warning">Submit Update for Approval</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Department Modal -->
+<div class="modal fade" id="deleteDepartmentModal" tabindex="-1" aria-labelledby="deleteDepartmentModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteDepartmentModalLabel">Confirm Deletion Request</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-controller="Admin" asp-action="DeleteDepartment" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-exclamation-triangle fa-3x text-warning"></i>
+                    </div>
+                    <p>You are about to request deletion for Department:</p>
+                    <h6 class="text-center text-danger mb-3" id="delete-department-name"></h6>
+                    <p class="text-muted small">
+                        This will mark the Department for deletion (Status 5) and require approval before taking effect.
+                    </p>
+                    <input type="hidden" id="delete-department-id" name="departmentId" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Submit Deletion Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- View Data Modal -->
+<div class="modal fade" id="viewDataModal" tabindex="-1" aria-labelledby="viewDataModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="viewDataModalLabel">Department Action Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Action Information</h6>
+                        <dl class="row small">
+                            <dt class="col-sm-4">Action ID:</dt>
+                            <dd class="col-sm-8" id="view-action-id"></dd>
+
+                            <dt class="col-sm-4">Type:</dt>
+                            <dd class="col-sm-8" id="view-action-type"></dd>
+                        </dl>
+                    </div>
+                </div>
+
+                <h6 class="mt-3">Proposed Changes</h6>
+                <pre class="bg-light p-3 border rounded" id="view-department-data"></pre>
+
+                <div id="current-data-section" style="display: none;">
+                    <h6 class="mt-3">Current Data</h6>
+                    <pre class="bg-light p-3 border rounded text-muted" id="view-current-data"></pre>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reject Action Modal -->
+<div class="modal fade" id="rejectActionModal" tabindex="-1" aria-labelledby="rejectActionModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="rejectActionModalLabel">Reject Department Action</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-controller="Admin" asp-action="RejectDepartmentAction" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <p>Please provide a reason for rejecting this action:</p>
+                    <input type="hidden" id="reject-action-id" name="actionId" />
+                    <div class="mb-3">
+                        <label for="rejectionReason" class="form-label">Rejection Reason *</label>
+                        <textarea class="form-control" id="rejectionReason" name="rejectionReason" rows="3" required maxlength="500" placeholder="Explain why this action is being rejected..."></textarea>
+                        <div class="form-text">Required field (max 500 characters)</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Confirm Rejection</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Edit Department Modal
+            $('.edit-btn').on('click', function () {
+                var departmentId = $(this).data('id');
+
+                $.ajax({
+                    url: '@Url.Action("GetDepartmentById", "Admin")/' + departmentId,
+                    type: 'GET',
+                    success: function (data) {
+                        $('#edit-Id').val(data.id);
+                        $('#edit-DepartmentCode').val(data.departmentCode);
+                        $('#edit-DepartmentName').val(data.departmentName);
+                        $('#edit-Description').val(data.description);
+                        $('#edit-Email').val(data.email);
+                        $('#edit-CreateDate').val(data.createDate);
+                        $('#edit-CreatedBy').val(data.createdBy);
+                    },
+                    error: function () {
+                        alert('Error: Could not fetch department data for editing.');
+                    }
+                });
+            });
+
+            // Delete Department Modal
+            $('.delete-btn').on('click', function () {
+                var departmentId = $(this).data('id');
+                var departmentName = $(this).data('name');
+                $('#delete-department-id').val(departmentId);
+                $('#delete-department-name').text(departmentName);
+            });
+
+            // View Data Modal
+            $('.view-data-btn').on('click', function () {
+                var actionId = $(this).data('action-id');
+                var actionType = $(this).data('action-type');
+                var departmentData = $(this).data('department-data');
+                var currentData = $(this).data('current-data');
+
+                $('#view-action-id').text(actionId);
+                $('#view-action-type').text(actionType);
+
+                try {
+                    $('#view-department-data').text(JSON.stringify(JSON.parse(departmentData), null, 2));
+                } catch (e) {
+                    $('#view-department-data').text(departmentData || 'No data available');
+                }
+
+                if (currentData) {
+                    try {
+                        $('#view-current-data').text(JSON.stringify(JSON.parse(currentData), null, 2));
+                    } catch (e) {
+                        $('#view-current-data').text(currentData);
+                    }
+                    $('#current-data-section').show();
+                } else {
+                    $('#current-data-section').hide();
+                }
+            });
+
+            // Reject Action Modal
+            $('.reject-btn').on('click', function () {
+                var actionId = $(this).data('id');
+                $('#reject-action-id').val(actionId);
+                $('#rejectionReason').val(''); // Clear previous reason
+            });
+
+            // Auto-dismiss alerts after 5 seconds
+            setTimeout(function () {
+                $('.alert').alert('close');
+            }, 5000);
+
+            // Form validation
+            $('form').on('submit', function () {
+                var submitBtn = $(this).find('button[type="submit"]');
+                submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Processing...');
+            });
+        });
+    </script>
+}

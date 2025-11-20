@@ -1,0 +1,441 @@
+﻿@using Microsoft.AspNetCore.Html; // Provides IHtmlContent and HtmlString
+@using Microsoft.AspNetCore.Mvc.Rendering; // For SelectListItem (used in the Edit Modal)
+@model BankFlow.ViewModels.UserManagementIndexViewModel
+
+@{
+    ViewData["Title"] = "User Management";
+    Layout = "_Layout";
+}
+
+@functions {
+    // FIX: Change return type to IHtmlContent and use HtmlString to signal safe HTML
+    public IHtmlContent GetStatusBadgeHtml(int userStat)
+    {
+        string cssClass;
+        string text;
+
+        switch (userStat)
+        {
+            case 1:
+                cssClass = "status-active";
+                text = "Active";
+                break;
+            case 5:
+                cssClass = "status-deleted";
+                text = "Deleted";
+                break;
+            case 6:
+                cssClass = "status-locked";
+                text = "Locked";
+                break;
+            default:
+                cssClass = "";
+                text = "Unknown";
+                break;
+        }
+
+        string html = $"<span class=\"status-badge {cssClass}\">{text}</span>";
+        // FIX: Use HtmlString, which Razor knows to render as raw HTML
+        return new HtmlString(html);
+    }
+}
+
+@* --- Custom Styles (Unchanged) --- *@
+<style>
+    /* ... (Your styles remain here) ... */
+    :root {
+        --primary-blue: #1e40af;
+        --dark-blue: #1d4ed8;
+        --light-blue: #eff6ff;
+        --success: #38a169;
+        --danger: #e53e3e;
+        --warning: #ed8936;
+    }
+
+    .profile-badge {
+        background-color: var(--light-blue);
+        color: var(--primary-blue);
+        padding: 0.25rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    .status-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .status-active {
+        background-color: rgba(56, 161, 105, 0.15);
+        color: var(--success);
+    }
+
+    .status-locked {
+        background-color: rgba(237, 137, 54, 0.15);
+        color: var(--warning);
+    }
+
+    .status-deleted {
+        background-color: rgba(229, 62, 62, 0.15);
+        color: var(--danger);
+    }
+</style>
+
+<h1 class="text-2xl font-semibold text-gray-800 mb-6">User Management Dashboard</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="p-4 bg-white shadow-lg rounded-lg">
+
+    @* --- TAB STRUCTURE --- *@
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button" role="tab" aria-controls="users" aria-selected="true">Active Users</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pending" type="button" role="tab" aria-controls="pending" aria-selected="false">Pending Actions (@Model.PendingActions.Count)</button>
+        </li>
+        <li class="nav-item ms-auto">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createUserModal">
+                <i class="fas fa-user-plus me-1"></i> New User
+                <span class="badge bg-light text-primary">Next: @Model.NextUserCode</span>
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="myTabContent">
+
+        @* --- ACTIVE USERS TAB CONTENT --- *@
+        <div class="tab-pane fade show active" id="users" role="tabpanel" aria-labelledby="users-tab">
+            <h5 class="mt-3 mb-4">List of Active Users (@Model.ActiveUsers.Count)</h5>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>User Code</th>
+                            <th>Username</th>
+                            <th>Profile</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model.ActiveUsers)
+                        {
+                            <tr>
+                                <td>@user.UserCode</td>
+                                <td>@user.UserName</td>
+                                <td><span class="profile-badge">@user.Profile.ProfileName</span></td>
+                                <td>@user.Department.DepartmentName</td>
+                                <td>@(GetStatusBadgeHtml(user.UserStat))</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-info edit-user-btn" data-user-id="@user.Id">Edit</button>
+                                    <button class="btn btn-sm btn-outline-danger delete-user-btn" data-user-id="@user.Id" data-user-name="@user.UserName">Delete</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        @* --- PENDING ACTIONS TAB CONTENT (Unchanged) --- *@
+        <div class="tab-pane fade" id="pending" role="tabpanel" aria-labelledby="pending-tab">
+            <h5 class="mt-3 mb-4">Pending User Actions</h5>
+
+            @if (!Model.PendingActions.Any())
+            {
+                <div class="alert alert-info">No pending user actions require approval.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Action Type</th>
+                                <th>Created By</th>
+                                <th>Created Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var action in Model.PendingActions)
+                            {
+                                <tr>
+                                    <td>@action.ActionType</td>
+                                    <td>@action.CreatedBy</td>
+                                    <td>@action.CreatedDate.ToShortDateString()</td>
+                                    <td>
+                                        <form asp-controller="Admin" asp-action="ApproveAction" method="post" class="d-inline">
+                                            <input type="hidden" name="actionId" value="@action.Id" />
+                                            <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                                        </form>
+                                        <button type="button" class="btn btn-sm btn-danger" onclick="showRejectModal(@action.Id, '@action.ActionType', 'User-ID-@action.Id')">Reject</button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@* --- CREATE USER MODAL (Unchanged) --- *@
+<div class="modal fade" id="createUserModal" tabindex="-1" aria-labelledby="createUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createUserModalLabel">Create New User (Code: @Model.NextUserCode)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-controller="Admin" asp-action="CreateUser" method="post">
+                <div class="modal-body">
+
+                    <input type="hidden" name="UserCode" value="@Model.NextUserCode" />
+
+                    <div class="mb-3">
+                        <label for="NextUserCodeDisplay" class="form-label">User Code</label>
+                        <input type="text" id="NextUserCodeDisplay" class="form-control" value="@Model.NextUserCode" readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="UserName" class="form-label">Username</label>
+                        <input type="text" id="UserName" name="UserName" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="FullNames" class="form-label">Full Names</label>
+                        <input type="text" id="FullNames" name="FullNames" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Email" class="form-label">Email</label>
+                        <input type="email" id="Email" name="Email" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="PhoneNo" class="form-label">Phone Number</label>
+                        <input type="text" id="PhoneNo" name="PhoneNo" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Pwd" class="form-label">Temporary Password</label>
+                        <input type="password" id="Pwd" name="Pwd" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="ProfileCode" class="form-label">Profile</label>
+                        <select name="ProfileCode" class="form-select" asp-items="@Model.Profiles" required>
+                            <option value="">-- Select Profile --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="DepartmentId" class="form-label">Department</label>
+                        <select name="DepartmentId" class="form-select" asp-items="@Model.Departments" required>
+                            <option value="">-- Select Department --</option>
+                        </select>
+                    </div>
+
+                    <input type="hidden" name="UserStat" value="1" />
+                    <input type="hidden" name="ChangePwd" value="true" />
+                    <input type="hidden" name="Attempts" value="0" />
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Submit for Approval</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@* --- EDIT USER MODAL (Unchanged from previous step) --- *@
+<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editUserModalLabel">Edit User: <span id="editUserCodeDisplay"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            @* The form action points to the new UpdateUser endpoint *@
+            <form asp-controller="Admin" asp-action="UpdateUser" method="post" id="editUserForm">
+                <div class="modal-body">
+
+                    @* Hidden fields for the key and uneditable code *@
+                    <input type="hidden" id="editId" name="Id" />
+                    <input type="hidden" id="editUserCodeHidden" name="UserCode" />
+
+                    <div class="mb-3">
+                        <label for="editUserName" class="form-label">Username</label>
+                        <input type="text" id="editUserName" name="UserName" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editFullNames" class="form-label">Full Names</label>
+                        <input type="text" id="editFullNames" name="FullNames" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editEmail" class="form-label">Email</label>
+                        <input type="email" id="editEmail" name="Email" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editPhoneNo" class="form-label">Phone Number</label>
+                        <input type="text" id="editPhoneNo" name="PhoneNo" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editProfileCode" class="form-label">Profile</label>
+                        <select id="editProfileCode" name="ProfileCode" class="form-select" required>
+                            @* Options will be dynamically populated by JavaScript *@
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editDepartmentId" class="form-label">Department</label>
+                        <select id="editDepartmentId" name="DepartmentId" class="form-select" required>
+                            @* Options will be dynamically populated by JavaScript *@
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editUserStat" class="form-label">Status</label>
+                        @* Status codes are hardcoded here for simplicity, you can fetch them dynamically if needed *@
+                        <select id="editUserStat" name="UserStat" class="form-select" required>
+                            <option value="1">Active</option>
+                            <option value="6">Locked</option>
+                            <option value="5">Deleted (Request)</option>
+                        </select>
+                    </div>
+
+                    <div class="alert alert-warning mt-4">
+                        Changing user status to 'Deleted' or submitting any change will create a pending action requiring approval.
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Submit Update for Approval</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@* --- JAVASCRIPT (Unchanged from previous step) --- *@
+@section Scripts {
+    <script>
+        // Helper function to dynamically populate a select element
+        function populateSelect(selectElement, options, selectedValue) {
+            selectElement.innerHTML = ''; // Clear existing options
+
+            // Add a default blank option if needed
+            selectElement.options.add(new Option('-- Select --', ''));
+
+            options.forEach(option => {
+                const newOption = new Option(option.text, option.value);
+                // Check if the current option value matches the user's selected value
+                if (option.value == selectedValue) {
+                    newOption.selected = true;
+                }
+                selectElement.options.add(newOption);
+            });
+        }
+
+        document.querySelectorAll('.edit-user-btn').forEach(button => {
+            button.addEventListener('click', async function() {
+                const userId = this.getAttribute('data-user-id');
+                const editModalElement = document.getElementById('editUserModal');
+                const editModal = new bootstrap.Modal(editModalElement);
+
+                try {
+                    // Fetch user data from the new controller endpoint
+                    const response = await fetch(`/admin/GetUserById/${userId}`);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    const user = await response.json();
+
+                    // --- 1. Populate Text/Hidden Fields ---
+                    document.getElementById('editId').value = user.id;
+                    document.getElementById('editUserCodeDisplay').textContent = user.userCode;
+                    document.getElementById('editUserCodeHidden').value = user.userCode; // For form submission
+                    document.getElementById('editUserName').value = user.userName;
+                    document.getElementById('editFullNames').value = user.fullNames;
+                    document.getElementById('editEmail').value = user.email;
+                    document.getElementById('editPhoneNo').value = user.phoneNo;
+
+                    // --- 2. Populate Dropdowns ---
+
+                    // Profile
+                    const profileSelect = document.getElementById('editProfileCode');
+                    // user.profiles contains the list of SelectListItem objects
+                    populateSelect(profileSelect, user.profiles, user.profileCode);
+
+                    // Department
+                    const deptSelect = document.getElementById('editDepartmentId');
+                    // user.departments contains the list of SelectListItem objects
+                    populateSelect(deptSelect, user.departments, user.departmentId);
+
+                    // Status
+                    document.getElementById('editUserStat').value = user.userStat;
+
+                    editModal.show();
+
+                } catch (error) {
+                    console.error('Error fetching user data:', error);
+                    // Provide feedback to the user
+                    alert('Could not load user data. Please check the console for details.');
+                }
+            });
+        });
+
+        // ----------------------- Delete User Logic (Unchanged) -----------------------
+        document.querySelectorAll('.delete-user-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const modal = new bootstrap.Modal(document.getElementById('deleteUserModal'));
+
+                const userId = this.getAttribute('data-user-id');
+                const userName = this.getAttribute('data-user-name');
+
+                // Populate the modal fields
+                document.getElementById('deleteUserId').value = userId;
+                document.getElementById('deleteUserNameDisplay').textContent = userName;
+
+                modal.show();
+            });
+        });
+
+        // ----------------------- Reject Action Logic (Unchanged) -----------------------
+        function showRejectModal(actionId, actionType, userName) {
+            const modal = new bootstrap.Modal(document.getElementById('rejectActionModal'));
+
+            document.getElementById('rejectActionId').value = actionId;
+            document.getElementById('rejectActionTypeDisplay').textContent = actionType;
+            document.getElementById('rejectUserNameDisplay').textContent = userName;
+
+            document.getElementById('rejectionReason').value = '';
+
+            modal.show();
+        }
+    </script>
+}
