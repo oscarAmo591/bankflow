@@ -1,0 +1,82 @@
+## Ignore Visual Studio cache and temp files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Ignore build output
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+build/
+[Bb]uild/
+
+## ASP.NET Core logs and temp
+logs/
+*.log
+*.tmp
+
+## Publish output
+publish/
+dist/
+
+## NuGet packages
+*.nupkg
+*.snupkg
+packages/
+*.nugetprops
+*.nugetsources
+
+## IIS Express
+iisexpress/
+*.vspscc
+*.vssscc
+
+## Resharper & Rider
+_ReSharper*/
+*.DotSettings.user
+.idea/
+
+## Entity Framework Migrations cache
+**/Migrations/*Designer.cs
+
+## Auto-generated config
+appsettings.Local.json
+appsettings.Development.json
+appsettings.*.local.json
+
+## SQL localdb files
+*.mdf
+*.ldf
+
+## Visual Studio temporary files
+*.cache
+*.db
+*.db-wal
+*.db-shm
+*.opendb
+*.sqlite
+*.vscode
+*.vsidx
+*.lock.json
+
+## Node.js (if you use frontend)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+## Compiled frontend assets
+wwwroot/lib/
+wwwroot/dist/
+wwwroot/node_modules/
+
+## Others
+Thumbs.db
+Desktop.ini
+*.DS_Store
+

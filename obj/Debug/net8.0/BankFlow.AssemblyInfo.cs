@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BankFlow")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f1a5e3dcd980115ac67e2c5beafd0e866bb5fce3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ad5c9c828af65686ed1c55b39dc2b5b7b4dfa03")]
 [assembly: System.Reflection.AssemblyProductAttribute("BankFlow")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BankFlow")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
