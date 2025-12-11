@@ -1,0 +1,56 @@
+﻿@model List<Profile>
+@{
+    ViewData["Title"] = "Menu Management";
+    Layout = "_Layout";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Menu Management</h1>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title mb-0">Profiles</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Profile Code</th>
+                        <th>Profile Name</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var profile in Model)
+                    {
+                        <tr>
+                            <td>@profile.ProfileCode</td>
+                            <td>@profile.ProfileName</td>
+                            <td>@profile.Descr</td>
+                            <td>
+                                @if (profile.ProfileStat == 1)
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Inactive</span>
+                                }
+                            </td>
+                            <td>
+                                <a href="@Url.Action("ManageProfileMenus", new { profileCode = profile.ProfileCode })"
+                                   class="btn btn-primary btn-sm">
+                                    <i class="fas fa-edit me-1"></i>Manage Menus
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

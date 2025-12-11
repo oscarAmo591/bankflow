@@ -1,0 +1,131 @@
+﻿@using System.Security.Claims
+@{
+    ViewData["Title"] = "Manage Profile Menus";
+    Layout = "_Layout";
+
+    var profile = ViewBag.Profile as Profile;
+    var allMenus = ViewBag.AllMenus as List<Menu>;
+    var profileMenuIds = ViewBag.ProfileMenus as List<int> ?? new List<int>();
+    var pendingActions = ViewBag.PendingActions as List<PendingMenuAction> ?? new List<PendingMenuAction>();
+    var pendingMenuIds = pendingActions.Select(pa => pa.MenuId).ToList();
+
+    var currentProfileCode = int.Parse(User.FindFirst("ProfileCode")?.Value ?? "0");
+    var isAdmin = currentProfileCode == 1;
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Manage Menus for @profile.ProfileName</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="@Url.Action("Index")" class="btn btn-primary">
+            <i class="fas fa-arrow-left me-1"></i>Back to Profiles
+        </a>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<form method="post" action="@Url.Action("RequestMenuAction", "MenuManagement")">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="profileCode" value="@profile.ProfileCode" />
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Available Menus</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                @foreach (var menu in allMenus.Where(m => m.ParentId == null).OrderBy(m => m.Order))
+                {
+                    <div class="col-md-6 mb-4">
+                        <div class="card">
+                            <div class="card-header bg-light">
+                                <div class="form-check">
+                                    <input class="form-check-input parent-menu" type="checkbox"
+                                           id="menu-@menu.Id" name="menuIds" value="@menu.Id"
+                                           @(profileMenuIds.Contains(menu.Id) ? "checked" : "")
+                                           @(pendingMenuIds.Contains(menu.Id) ? "disabled" : "")>
+                                    <label class="form-check-label fw-bold" for="menu-@menu.Id">
+                                        <i class="fas fa-folder me-2"></i>@menu.MenuName
+                                        @if (pendingMenuIds.Contains(menu.Id))
+                                        {
+                                            <span class="badge bg-warning text-dark ms-2">Pending</span>
+                                        }
+                                        <span class="badge bg-danger text-white ms-2 d-none will-remove">Will be removed</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                @foreach (var childMenu in allMenus.Where(m => m.ParentId == menu.Id).OrderBy(m => m.Order))
+                                {
+                                    <div class="form-check ms-3 mb-2">
+                                        <input class="form-check-input child-menu" type="checkbox"
+                                               id="menu-@childMenu.Id" name="menuIds" value="@childMenu.Id"
+                                               @(profileMenuIds.Contains(childMenu.Id) ? "checked" : "")
+                                               @(pendingMenuIds.Contains(childMenu.Id) ? "disabled" : "")>
+                                        <label class="form-check-label" for="menu-@childMenu.Id">
+                                            <i class="fas fa-arrow-right me-2"></i>@childMenu.MenuName
+                                            <small class="text-muted">(@childMenu.Url)</small>
+                                            @if (pendingMenuIds.Contains(childMenu.Id))
+                                            {
+                                                <span class="badge bg-warning text-dark ms-1">Pending</span>
+                                            }
+                                            <span class="badge bg-danger text-white ms-1 d-none will-remove">Will be removed</span>
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                @if (isAdmin)
+                {
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane me-1"></i>Submit Requests
+                    </button>
+                }
+                <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('.parent-menu').change(function() {
+                var parentCard = $(this).closest('.card');
+                var childCheckboxes = parentCard.find('.child-menu');
+                // Check/uncheck all children if any
+                childCheckboxes.prop('checked', this.checked && !childCheckboxes.prop('disabled'));
+            });
+
+            $('.child-menu').change(function() {
+                var parentCard = $(this).closest('.card');
+                var parentCheckbox = parentCard.find('.parent-menu');
+                // If any child is checked, ensure parent is also checked
+                if ($(this).is(':checked')) {
+                    parentCheckbox.prop('checked', true);
+                }
+            });
+        });
+
+
+    </script>
+}

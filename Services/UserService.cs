@@ -556,6 +556,17 @@ namespace BankFlow.Services
             return Convert.ToHexString(hash).ToLower();
         }
 
+        public async Task<bool> UpdateSessionIdAsync(int userId, string newSessionId)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(x => x.Id == userId);
+            if (user == null) return false;
+
+            user.CurrentSessionId = newSessionId;
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
         #endregion
     }
 }

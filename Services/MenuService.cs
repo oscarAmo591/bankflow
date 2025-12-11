@@ -13,6 +13,7 @@ namespace BankFlow.Services
     {
         private readonly ApplicationDbContext _context;
         private readonly ILogger<MenuService> _logger;
+        private const int AdminProfileCode = 1; // Admin ProfileCode
 
         public MenuService(ApplicationDbContext context, ILogger<MenuService> logger)
         {
@@ -20,220 +21,32 @@ namespace BankFlow.Services
             _logger = logger;
         }
 
+        // -----------------------------------------------------------
+        // GET MENUS FOR SIDEBAR
+        // -----------------------------------------------------------
         public async Task<List<Menu>> GetMenusByProfileCodeAsync(int profileCode)
         {
             try
             {
-                // Get parent menu IDs that the profile has access to
-                var parentMenuIds = await _context.ProfileMenu
-                    .Where(pm => pm.ProfileCode == profileCode)
-                    .Select(pm => pm.MenuId)
-                    .Distinct()
-                    .ToListAsync();
-
-                // Get all parent menus with their children
-                var parentMenus = await _context.Menu
-                    .Where(m => m.ParentId == null && parentMenuIds.Contains(m.Id))
-                    .Include(m => m.Children)
-                    .OrderBy(m => m.Order)
-                    .ToListAsync();
-
-                // Also get child menus that the profile has direct access to
-                var childMenuIds = await _context.ProfileMenu
-                    .Where(pm => pm.ProfileCode == profileCode)
-                    .Select(pm => pm.MenuId)
-                    .Distinct()
-                    .ToListAsync();
-
-                var childMenus = await _context.Menu
-                    .Where(m => m.ParentId != null && childMenuIds.Contains(m.Id))
-                    .ToListAsync();
-
-                // Organize child menus under their parents and remove duplicates
-                foreach (var parentMenu in parentMenus)
-                {
-                    if (parentMenu.Children != null)
-                    {
-                        // Filter children to only those the profile has access to and remove duplicates
-                        var accessibleChildren = childMenus
-                            .Where(cm => cm.ParentId == parentMenu.Id)
-                            .GroupBy(cm => cm.MenuName) // Remove duplicates by name
-                            .Select(g => g.First())
-                            .OrderBy(cm => cm.Order)
-                            .ToList();
-
-                        parentMenu.Children = accessibleChildren;
-                    }
-                }
-
-                return parentMenus;
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving menus for profile code: {ProfileCode}", profileCode);
-                return new List<Menu>();
-            }
-        }
-
-        public async Task<List<Menu>> GetAllMenusAsync()
-        {
-            try
-            {
-                return await _context.Menu
-                    .Include(m => m.Children)
-                    .OrderBy(m => m.Order)
-                    .ToListAsync();
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving all menus");
-                return new List<Menu>();
-            }
-        }
-
-        public async Task<List<Menu>> GetParentMenusAsync()
-        {
-            try
-            {
-                return await _context.Menu
-                    .Where(m => m.ParentId == null)
-                    .OrderBy(m => m.Order)
-                    .ToListAsync();
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving parent menus");
-                return new List<Menu>();
-            }
-        }
-
-        public async Task<List<Menu>> GetChildMenusAsync(int parentId)
-        {
-            try
-            {
-                return await _context.Menu
-                    .Where(m => m.ParentId == parentId)
-                    .OrderBy(m => m.Order)
-                    .ToListAsync();
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving child menus for parent ID: {ParentId}", parentId);
-                return new List<Menu>();
-            }
-        }
-
-        public async Task<bool> AssignMenuToProfileAsync(int profileCode, int menuId)
-        {
-            try
-            {
-                // Check if the assignment already exists
-                var existing = await _context.ProfileMenu
-                    .FirstOrDefaultAsync(pm => pm.ProfileCode == profileCode && pm.MenuId == menuId);
-
-                if (existing != null)
-                    return true; // Already exists
-
-                var profileMenu = new ProfileMenu
-                {
-                    ProfileCode = profileCode,
-                    MenuId = menuId
-                };
-
-                _context.ProfileMenu.Add(profileMenu);
-                await _context.SaveChangesAsync();
-                return true;
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error assigning menu {MenuId} to profile {ProfileCode}", menuId, profileCode);
-                return false;
-            }
-        }
-
-        public async Task<bool> RemoveMenuFromProfileAsync(int profileCode, int menuId)
-        {
-            try
-            {
-                var profileMenu = await _context.ProfileMenu
-                    .FirstOrDefaultAsync(pm => pm.ProfileCode == profileCode && pm.MenuId == menuId);
-
-                if (profileMenu != null)
-                {
-                    _context.ProfileMenu.Remove(profileMenu);
-                    await _context.SaveChangesAsync();
-                }
-                return true;
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error removing menu {MenuId} from profile {ProfileCode}", menuId, profileCode);
-                return false;
-            }
-        }
-
-        public async Task<List<ProfileMenu>> GetProfileMenusAsync(int profileCode)
-        {
-            try
-            {
-                return await _context.ProfileMenu
-                    .Where(pm => pm.ProfileCode == profileCode)
-                    .Include(pm => pm.Menu)
-                    .ToListAsync();
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving profile menus for profile code: {ProfileCode}", profileCode);
-                return new List<ProfileMenu>();
-            }
-        }
-
-        public async Task<List<Profile>> GetAllProfilesAsync()
-        {
-            try
-            {
-                return await _context.Profiles
-                    .Where(p => p.ProfileStat == 1)
-                    .OrderBy(p => p.ProfileCode)
-                    .ToListAsync();
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error retrieving all profiles");
-                return new List<Profile>();
-            }
-        }
-
-        // New method to get menu hierarchy properly
-        public async Task<List<Menu>> GetMenuHierarchyByProfileAsync(int profileCode)
-        {
-            try
-            {
-                // Get all menu IDs that the profile has access to
                 var accessibleMenuIds = await _context.ProfileMenu
-                    .Where(pm => pm.ProfileCode == profileCode)
+                    .Where(pm => pm.ProfileCode == profileCode && pm.GrantAccess)
                     .Select(pm => pm.MenuId)
-                    .Distinct()
                     .ToListAsync();
 
-                // Get all menus (both parents and children) that are accessible
-                var allAccessibleMenus = await _context.Menu
-                    .Where(m => accessibleMenuIds.Contains(m.Id))
+                var allMenus = await _context.Menu
+                    .Include(m => m.Children)
                     .ToListAsync();
 
-                // Build hierarchy: parent menus with their accessible children
-                var parentMenus = allAccessibleMenus
-                    .Where(m => m.ParentId == null)
+                var parentMenus = allMenus
+                    .Where(m => m.ParentId == null && accessibleMenuIds.Contains(m.Id))
                     .OrderBy(m => m.Order)
                     .ToList();
 
-                foreach (var parentMenu in parentMenus)
+                foreach (var parent in parentMenus)
                 {
-                    parentMenu.Children = allAccessibleMenus
-                        .Where(m => m.ParentId == parentMenu.Id)
-                        .GroupBy(m => m.MenuName) // Remove duplicates by name
-                        .Select(g => g.First())
-                        .OrderBy(m => m.Order)
+                    parent.Children = allMenus
+                        .Where(c => c.ParentId == parent.Id && accessibleMenuIds.Contains(c.Id))
+                        .OrderBy(c => c.Order)
                         .ToList();
                 }
 
@@ -241,9 +54,229 @@ namespace BankFlow.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error retrieving menu hierarchy for profile code: {ProfileCode}", profileCode);
+                _logger.LogError(ex, "Error retrieving menus");
                 return new List<Menu>();
             }
         }
+
+        // -----------------------------------------------------------
+        // ADMIN — VIEW ALL MENUS
+        // -----------------------------------------------------------
+        public async Task<List<Menu>> GetAllMenusAsync()
+        {
+            return await _context.Menu.OrderBy(m => m.Order).ToListAsync();
+        }
+
+        public async Task<List<Profile>> GetAllProfilesAsync()
+        {
+            return await _context.Profiles.Where(p => p.ProfileStat == 1).ToListAsync();
+        }
+
+        public async Task<List<ProfileMenu>> GetProfileMenusAsync(int profileCode)
+        {
+            return await _context.ProfileMenu
+                .Where(pm => pm.ProfileCode == profileCode)
+                .ToListAsync();
+        }
+
+        public async Task<Profile> GetProfileByCodeAsync(int profileCode)
+        {
+            return await _context.Profiles
+                .FirstOrDefaultAsync(p => p.ProfileCode == profileCode);
+        }
+
+
+
+        // --------------------------------------------------------------------
+        // MAKER REQUEST — CREATE A PENDING ACTION
+        // --------------------------------------------------------------------
+        public async Task<bool> RequestMenuActionAsync(int profileCode, int menuId, string actionType, int createdByUserId, int makerProfileCode)
+        {
+            try
+            {
+                if (makerProfileCode != AdminProfileCode)
+                    return false;
+
+                var pending = new PendingMenuAction
+                {
+                    ProfileCode = profileCode,
+                    MenuId = menuId,
+                    ActionType = actionType,   // "assign" or "remove"
+                    CreatedBy = createdByUserId,
+                    CreatedAt = DateTime.Now,
+                    Status = "pending"
+                };
+
+                _context.PendingMenuActions.Add(pending);
+                await _context.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Maker failed to request menu action");
+                return false;
+            }
+        }
+
+        // --------------------------------------------------------------------
+        // CHECKER — APPROVE ACTION
+        // --------------------------------------------------------------------
+        public async Task<bool> ApproveMenuActionAsync(int actionId, int checkerUserId, int checkerProfileCode)
+        {
+            if (checkerProfileCode != AdminProfileCode)
+                return false;
+
+            var action = await _context.PendingMenuActions
+                .FirstOrDefaultAsync(x => x.Id == actionId);
+
+            if (action == null) return false;
+
+            // Enforce Maker ≠ Checker
+            if (action.CreatedBy == checkerUserId)
+                return false;
+
+            try
+            {
+                action.Status = "approved";
+                action.ApprovedBy = checkerUserId;
+                action.ApprovedAt = DateTime.Now;
+
+                if (action.ActionType == "assign")
+                {
+                    var existing = await _context.ProfileMenu
+                        .FirstOrDefaultAsync(pm => pm.ProfileCode == action.ProfileCode &&
+                                                   pm.MenuId == action.MenuId);
+
+                    if (existing == null)
+                    {
+                        _context.ProfileMenu.Add(new ProfileMenu
+                        {
+                            ProfileCode = action.ProfileCode,
+                            MenuId = action.MenuId,
+                            GrantAccess = true
+                        });
+                    }
+                    else
+                    {
+                        existing.GrantAccess = true;
+                    }
+                }
+                else if (action.ActionType == "remove")
+                {
+                    var existing = await _context.ProfileMenu
+                        .FirstOrDefaultAsync(pm => pm.ProfileCode == action.ProfileCode &&
+                                                   pm.MenuId == action.MenuId);
+
+                    if (existing != null)
+                    {
+                        _context.ProfileMenu.Remove(existing);
+                    }
+                }
+
+                await _context.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Checker failed to approve menu action");
+                return false;
+            }
+        }
+
+        // --------------------------------------------------------------------
+        // CHECKER — REJECT ACTION
+        // --------------------------------------------------------------------
+        public async Task<bool> RejectMenuActionAsync(int actionId, int checkerUserId, string reason, int checkerProfileCode)
+        {
+            if (checkerProfileCode != AdminProfileCode)
+                return false;
+
+            var action = await _context.PendingMenuActions
+                .FirstOrDefaultAsync(x => x.Id == actionId);
+
+            if (action == null) return false;
+
+            // Enforce Maker ≠ Checker
+            if (action.CreatedBy == checkerUserId)
+                return false;
+
+            try
+            {
+                action.Status = "rejected";
+                action.ApprovedBy = checkerUserId;
+                action.ApprovedAt = DateTime.Now;
+                action.RejectionReason = reason;
+
+                await _context.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Checker failed to reject action");
+                return false;
+            }
+        }
+
+        // --------------------------------------------------------------------
+        // GET ALL PENDING ACTIONS
+        // --------------------------------------------------------------------
+        public async Task<List<PendingMenuAction>> GetPendingActionsAsync()
+        {
+            return await _context.PendingMenuActions
+                .Where(p => p.Status == "pending")
+                .Include(p => p.Menu)
+                .Include(p => p.Profile)
+                .ToListAsync();
+        }
+
+        // -------------------- FILTERED PENDING ACTIONS --------------------
+
+        public async Task<List<PendingMenuAction>> GetFilteredPendingActionsAsync(PendingMenuFilter filter, int excludeUserId)
+        {
+            var query = _context.PendingMenuActions
+                .Include(p => p.Menu)
+                .Include(p => p.Profile)
+                .Include(p => p.CreatedByUser)   // navigation
+                .Include(p => p.ApprovedByUser)  // navigation
+                .AsQueryable();
+
+            // Status
+            query = query.Where(p => p.Status == "pending");
+
+            // Exclude current user’s own requests
+            if (excludeUserId > 0)
+                query = query.Where(p => p.CreatedBy != excludeUserId);
+
+            if (filter != null)
+            {
+                if (filter.ProfileCode.HasValue)
+                    query = query.Where(p => p.ProfileCode == filter.ProfileCode.Value);
+
+                if (filter.MenuId.HasValue)
+                    query = query.Where(p => p.MenuId == filter.MenuId.Value);
+
+                if (!string.IsNullOrWhiteSpace(filter.ActionType))
+                    query = query.Where(p => p.ActionType == filter.ActionType);
+
+                // Date range: inclusive day range without using .Date on the column
+                if (filter.RequestedFrom.HasValue)
+                {
+                    var from = filter.RequestedFrom.Value.Date;            // 00:00
+                    query = query.Where(p => p.CreatedAt >= from);
+                }
+                if (filter.RequestedTo.HasValue)
+                {
+                    var toExclusive = filter.RequestedTo.Value.Date.AddDays(1); // next day 00:00
+                    query = query.Where(p => p.CreatedAt < toExclusive);
+                }
+            }
+
+            return await query
+                .OrderByDescending(p => p.CreatedAt)
+                .ToListAsync();
+        }
+
+
+
     }
 }

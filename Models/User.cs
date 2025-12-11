@@ -54,6 +54,8 @@ namespace BankFlow.Models
 
         public int? DepartmentId { get; set; }
 
+        public string? CurrentSessionId { get; set; }
+
         // RESTORE navigation properties but make them nullable
         public virtual Profile? Profile { get; set; }
         public virtual Department? Department { get; set; }

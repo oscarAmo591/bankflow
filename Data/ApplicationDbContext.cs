@@ -1,14 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
-using BankFlow.Models;
+﻿using BankFlow.Models;
+using Microsoft.EntityFrameworkCore;
+using System.Security.AccessControl;
 
 namespace BankFlow.Data
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
-        {
-        }
-
         public DbSet<User> Users { get; set; }
         public DbSet<Profile> Profiles { get; set; }
         public DbSet<Menu> Menu { get; set; }
@@ -17,12 +14,21 @@ namespace BankFlow.Data
         public DbSet<PendingUserAction> PendingUserActions { get; set; }
         public DbSet<PendingProfileAction> PendingProfileActions { get; set; }
         public DbSet<PendingDepartmentAction> PendingDepartmentActions { get; set; }
-
-
+        public DbSet<PendingMenuAction> PendingMenuActions { get; set; }
         public DbSet<Status> Status { get; set; }
+
+        public DbSet<AuditLog> AuditLogs { get; set; }
+        public DbSet<Module> Modules { get; set; }
+
+        public DbSet<AuditViewModel> AuditView { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<AuditViewModel>().HasNoKey().ToView("AuditView");
+
             // Configure composite key for ProfileMenu
             modelBuilder.Entity<ProfileMenu>()
                 .HasKey(pm => new { pm.ProfileCode, pm.MenuId });
@@ -76,6 +82,48 @@ namespace BankFlow.Data
                 .WithMany(m => m.Children)
                 .HasForeignKey(m => m.ParentId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // AuditLog relationships
+
+            modelBuilder.Entity<AuditLog>()
+                .HasOne(a => a.User)
+                .WithMany()
+                .HasForeignKey(a => a.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<AuditLog>()
+                .HasOne(a => a.Module)
+                .WithMany()
+                .HasForeignKey(a => a.ModuleId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+
+            // PendingMenuAction relationships
+            modelBuilder.Entity<PendingMenuAction>()
+                .HasOne(p => p.Profile)
+                .WithMany()
+                .HasForeignKey(p => p.ProfileCode)
+                .HasPrincipalKey(p => p.ProfileCode)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<PendingMenuAction>()
+                .HasOne(p => p.Menu)
+                .WithMany()
+                .HasForeignKey(p => p.MenuId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<PendingMenuAction>()
+                .HasOne(p => p.CreatedByUser)
+                .WithMany()
+                .HasForeignKey(p => p.CreatedBy)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<PendingMenuAction>()
+                .HasOne(p => p.ApprovedByUser)
+                .WithMany()
+                .HasForeignKey(p => p.ApprovedBy)
+                .OnDelete(DeleteBehavior.Restrict);
+
         }
     }
 }

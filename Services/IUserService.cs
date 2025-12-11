@@ -20,7 +20,8 @@ namespace BankFlow.Services
         Task<bool> ResetLoginAttemptsAsync(int userId);
         Task<bool> LockUserAsync(int userId);
         Task<bool> UnlockUserAsync(int userId);
-
         Task<int> CalculateNextUserCodeAsync();
+        Task<bool> UpdateSessionIdAsync(int userId, string newSessionId);
+
     }
 }

@@ -1,0 +1,191 @@
+﻿@using System.Security.Claims
+@model List<PendingMenuAction>
+
+@{
+    ViewData["Title"] = "Pending Menu Actions";
+    Layout = "_Layout";
+
+    var currentProfileCode = int.Parse(User.FindFirst("ProfileCode")?.Value ?? "0");
+    var isAdmin = currentProfileCode == 1;
+}
+
+<h2 class="mb-4">Pending Menu Actions</h2>
+
+<!-- TempData Notification -->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- Filters -->
+<div class="row mb-3 g-2">
+    <div class="col-md-3">
+        <select id="filterProfile" class="form-select">
+            <option value="">-- Profile --</option>
+            @foreach (var profile in ViewBag.Profiles)
+            {
+                <option value="@profile.ProfileCode">@profile.ProfileName</option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <select id="filterMenu" class="form-select">
+            <option value="">-- Menu --</option>
+            @foreach (var menu in ViewBag.Menus)
+            {
+                <option value="@menu.Id">@menu.MenuName</option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <input type="date" id="filterFrom" class="form-control">
+    </div>
+    <div class="col-md-2">
+        <input type="date" id="filterTo" class="form-control">
+    </div>
+
+    <div class="col-md-2">
+        <select id="filterAction" class="form-select">
+            <option value="">-- Action --</option>
+            <option value="assign">Assign</option>
+            <option value="remove">Remove</option>
+        </select>
+    </div>
+</div>
+
+<div class="text-end mb-3">
+    <button class="btn btn-primary" id="btnFilter">Filter</button>
+    <button class="btn btn-secondary" id="btnClear">Clear</button>
+</div>
+
+<!-- Table -->
+<div class="table-responsive">
+    <table class="table table-hover align-middle" id="pendingActionsTable">
+        <thead class="table-light">
+            <tr>
+                <th>Profile</th>
+                <th>Menu</th>
+                <th>Action</th>
+                <th>Requested By</th>
+                <th>Requested At</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+
+<!-- Reject Modal -->
+<div class="modal fade" id="rejectModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">Reject Action</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form method="post" action="/admin/menus/reject">
+                <div class="modal-body">
+                    <textarea class="form-control" name="reason" placeholder="Enter rejection reason..." required></textarea>
+                    <input type="hidden" name="id" id="rejectId">
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-danger">Reject</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        function openRejectModal(id) {
+            $("#rejectId").val(id);
+            new bootstrap.Modal(document.getElementById("rejectModal")).show();
+        }
+
+        async function loadPendingActions() {
+            const filter = {
+                ProfileCode: $("#filterProfile").val() || null,
+                MenuId: $("#filterMenu").val() || null,
+                RequestedFrom: $("#filterFrom").val() || null,
+                RequestedTo: $("#filterTo").val() || null,
+                ActionType: $("#filterAction").val() || null
+            };
+
+            const response = await fetch('@Url.Action("LoadPendingMenuActions")', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(filter)
+            });
+
+            const data = await response.json();
+            const tbody = $("#pendingActionsTable tbody");
+            tbody.empty();
+
+            data.forEach(item => {
+
+                const actionBadge = item.actionType === "assign"
+                    ? `<span class="badge bg-primary">Assign</span>`
+                    : `<span class="badge bg-warning text-dark">Remove</span>`;
+
+                const statusBadge = `<span class="badge bg-secondary">Pending</span>`;
+
+                let buttons = "";
+
+                if (item.canApprove) {
+                    buttons = `
+                        <form action="/admin/menus/approve" method="post" style="display:inline-block;">
+                            <input type="hidden" name="id" value="${item.id}">
+                            <button class="btn btn-success btn-sm">Approve</button>
+                        </form>
+
+                        <button class="btn btn-danger btn-sm" onclick="openRejectModal(${item.id})">
+                            Reject
+                        </button>
+                    `;
+                }
+
+                tbody.append(`
+                    <tr>
+                        <td>${item.profileName}</td>
+                        <td>${item.menuName}</td>
+                        <td>${actionBadge}</td>
+                        <td>${item.requestedBy}</td>
+                        <td>${item.requestedAt}</td>
+                        <td>${statusBadge}</td>
+                        <td>${buttons}</td>
+                    </tr>
+                `);
+            });
+        }
+
+        $(document).ready(function () {
+            loadPendingActions();
+
+            $("#btnFilter").click(loadPendingActions);
+
+            $("#btnClear").click(function () {
+                $("#filterProfile,#filterMenu,#filterFrom,#filterTo,#filterAction").val("");
+                loadPendingActions();
+            });
+        });
+    </script>
+}
